@@ -1,0 +1,223 @@
+---
+// ─────────────────────────────────────────────────────────────
+// CARRUSEL DE PRODUCTOS DESTACADOS
+// - Avanza solo, un producto a la vez, cada 3,5 segundos.
+// - Flechas a los lados para pasar a mano.
+// - Puntos debajo: uno por cada posición del carrusel. En computador se ven
+//   varios productos a la vez, así que hay menos puntos que en celular.
+// - En celular también se puede deslizar con el dedo.
+// - Se detiene mientras el cursor o el dedo están encima.
+// ─────────────────────────────────────────────────────────────
+import ProductoTarjeta from './ProductoTarjeta.astro';
+
+const { productos } = Astro.props;
+---
+
+<div class="carrusel-productos" data-carrusel>
+  <button class="flecha flecha--izquierda" type="button" aria-label="Producto anterior" data-anterior>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+  </button>
+
+  <div class="ventana" data-ventana>
+    {productos.map((producto) => <ProductoTarjeta producto={producto} />)}
+  </div>
+
+  <button class="flecha flecha--derecha" type="button" aria-label="Producto siguiente" data-siguiente>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+  </button>
+
+  <div class="puntos" data-puntos>
+    {productos.map((producto, i) => (
+      <button class="punto" type="button" aria-label={`Ver ${producto.nombre}`} data-indice={i}></button>
+    ))}
+  </div>
+</div>
+
+<style>
+  .carrusel-productos {
+    position: relative;
+    max-width: var(--ancho-max);
+    margin: 40px auto 0;
+    padding: 0 24px;
+  }
+
+  /* La fila de productos: se desplaza de lado y "encaja" en cada tarjeta */
+  .ventana {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* oculta la barra de desplazamiento */
+  }
+  .ventana::-webkit-scrollbar {
+    display: none;
+  }
+  .ventana > :global(*) {
+    scroll-snap-align: start;
+  }
+
+  /* Flechas */
+  .flecha {
+    position: absolute;
+    top: 130px; /* a la altura de la mitad de la foto */
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    border: none;
+    background: var(--blanco);
+    box-shadow: 0 6px 20px rgba(42, 22, 22, 0.18);
+    color: var(--rojo);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .flecha:hover {
+    background: var(--rojo);
+    color: var(--blanco);
+  }
+  .flecha svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .flecha--izquierda {
+    left: 0;
+  }
+  .flecha--derecha {
+    right: 0;
+  }
+
+  /* Puntos */
+  .puntos {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 28px;
+  }
+  .punto {
+    /* El botón es grande para tocarlo fácil; el punto visible es pequeño */
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .punto[hidden] {
+    display: none;
+  }
+  .punto::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #e8d6d6;
+    transition: width 0.3s, background 0.3s;
+  }
+  .punto.activo::after {
+    width: 24px;
+    background: var(--rojo);
+  }
+</style>
+
+<script>
+  // Este código hace funcionar el carrusel en el navegador.
+  const ESPERA = 3500; // milisegundos entre cada avance automático
+
+  document.querySelectorAll('[data-carrusel]').forEach((carrusel) => {
+    const ventana = carrusel.querySelector('[data-ventana]');
+    const tarjetas = [...ventana.children];
+    const puntos = [...carrusel.querySelectorAll('[data-puntos] .punto')];
+    const quiereMenosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Distancia entre una tarjeta y la siguiente
+    const paso = () => tarjetas[1].offsetLeft - tarjetas[0].offsetLeft;
+    const alFinal = () => ventana.scrollLeft + ventana.clientWidth >= ventana.scrollWidth - 4;
+
+    const irA = (indice) => {
+      ventana.scrollTo({ left: tarjetas[indice].offsetLeft - tarjetas[0].offsetLeft });
+    };
+
+    // Cuántas posiciones distintas tiene el carrusel según el ancho de la pantalla
+    const posiciones = () => {
+      const recorrido = ventana.scrollWidth - ventana.clientWidth;
+      return Math.min(tarjetas.length, Math.ceil(recorrido / paso() - 0.05) + 1);
+    };
+
+    const indiceActual = () => {
+      if (alFinal()) return posiciones() - 1;
+      return Math.round(ventana.scrollLeft / paso());
+    };
+
+    // Muestra solo los puntos necesarios (se recalcula si cambia el tamaño)
+    const ajustarPuntos = () => {
+      const total = posiciones();
+      puntos.forEach((punto, i) => (punto.hidden = i >= total));
+      marcarPunto();
+    };
+
+    const siguiente = () => {
+      if (alFinal()) irA(0); // al llegar al último, vuelve al primero
+      else ventana.scrollBy({ left: paso() });
+    };
+    const anterior = () => {
+      if (ventana.scrollLeft <= 4) irA(posiciones() - 1);
+      else ventana.scrollBy({ left: -paso() });
+    };
+
+    const marcarPunto = () => {
+      const actual = indiceActual();
+      puntos.forEach((punto, i) => {
+        punto.classList.toggle('activo', i === actual);
+        punto.setAttribute('aria-current', i === actual ? 'true' : 'false');
+      });
+    };
+
+    // Avance automático, con pausa cuando el usuario interactúa
+    let temporizador = null;
+    const arrancar = () => {
+      if (quiereMenosMovimiento) return;
+      detener();
+      temporizador = setInterval(siguiente, ESPERA);
+    };
+    const detener = () => clearInterval(temporizador);
+
+    carrusel.querySelector('[data-siguiente]').addEventListener('click', () => {
+      siguiente();
+      arrancar();
+    });
+    carrusel.querySelector('[data-anterior]').addEventListener('click', () => {
+      anterior();
+      arrancar();
+    });
+    puntos.forEach((punto) =>
+      punto.addEventListener('click', () => {
+        irA(Number(punto.dataset.indice));
+        arrancar();
+      }),
+    );
+
+    carrusel.addEventListener('mouseenter', detener);
+    carrusel.addEventListener('mouseleave', arrancar);
+    carrusel.addEventListener('focusin', detener);
+    carrusel.addEventListener('focusout', arrancar);
+    ventana.addEventListener('touchstart', detener, { passive: true });
+    ventana.addEventListener('touchend', arrancar);
+
+    ventana.addEventListener('scroll', marcarPunto, { passive: true });
+    window.addEventListener('resize', ajustarPuntos);
+    ajustarPuntos();
+    arrancar();
+  });
+</script>

@@ -3,7 +3,7 @@
 // PÁGINA DE INICIO  →  menchascraving.com/
 // ─────────────────────────────────────────────────────────────
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProductoTarjeta from '../components/ProductoTarjeta.astro';
+import CarruselProductos from '../components/CarruselProductos.astro';
 import { negocio } from '../data/negocio.js';
 import { portada, destacados, temporada } from '../data/productos.js';
 
@@ -39,7 +39,7 @@ const hayTemporada = temporada.nombre !== '';
     </div>
   </section>
 
-  <!-- ── Nuestros productos (cinta en movimiento) ── -->
+  <!-- ── Nuestros productos (carrusel con flechas y puntos) ── -->
   <section id="productos" class="productos">
     <div class="contenedor productos__encabezado">
       <h2 class="titulo-seccion">Nuestros productos</h2>
@@ -48,17 +48,7 @@ const hayTemporada = temporada.nombre !== '';
         <a href="/menu">Ver el menú completo</a>
       </p>
     </div>
-    <div class="cinta">
-      <div class="cinta__pista">
-        <!-- La lista va dos veces para que la cinta dé la vuelta sin cortes -->
-        <div class="cinta__grupo">
-          {destacados.map((producto) => <ProductoTarjeta producto={producto} />)}
-        </div>
-        <div class="cinta__grupo" aria-hidden="true">
-          {destacados.map((producto) => <ProductoTarjeta producto={producto} />)}
-        </div>
-      </div>
-    </div>
+    <CarruselProductos productos={destacados} />
   </section>
 
   <!-- ── Salpihelado y producto de temporada ── -->
@@ -249,34 +239,6 @@ const hayTemporada = temporada.nombre !== '';
   }
   .productos__encabezado a {
     font-weight: 600;
-  }
-
-  /* Cinta continua: se detiene si pasas el cursor por encima */
-  .cinta {
-    margin-top: 40px;
-    overflow: hidden;
-  }
-  .cinta__pista {
-    display: flex;
-    width: max-content;
-    animation: desplazar 50s linear infinite;
-  }
-  .cinta__pista:hover,
-  .cinta__pista:focus-within {
-    animation-play-state: paused;
-  }
-  .cinta__grupo {
-    display: flex;
-    gap: 24px;
-    padding-right: 24px;
-  }
-  @keyframes desplazar {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cinta__pista { animation: none; }
-    .cinta { overflow-x: auto; }
   }
 
   /* ── Salpihelado y temporada ── */
