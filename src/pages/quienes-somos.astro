@@ -2,13 +2,13 @@
 // ─────────────────────────────────────────────────────────────
 // PÁGINA "QUIÉNES SOMOS"  →  menchascraving.com/quienes-somos
 //
-// FOTO: guarda la foto en public/img/ y escribe su nombre abajo,
-// por ejemplo: const foto = '/img/familia.jpg';
+// FOTO: está en public/img/. Para cambiarla, guarda la nueva ahí
+// y escribe su nombre abajo.
 // ─────────────────────────────────────────────────────────────
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { negocio } from '../data/negocio.js';
 
-const foto = '';
+const foto = '/img/heladeria.webp';
 ---
 
 <BaseLayout
@@ -22,7 +22,7 @@ const foto = '';
 
   <section id="nosotros" class="contenedor historia">
     {foto ? (
-      <img class="historia__foto" src={foto} alt="La familia de Mencha's Craving" />
+      <img class="historia__foto" src={foto} alt="Fachada de la Heladería Mencha's Craving en El Doncello" />
     ) : (
       <div class="historia__foto historia__foto--pendiente">
         <span>[FOTO REAL: la familia o el local]</span>
@@ -65,6 +65,7 @@ const foto = '';
     height: 380px;
     border-radius: 32px;
     object-fit: cover;
+    object-position: center 30%;
   }
   .historia__foto--pendiente {
     background: var(--rosa);

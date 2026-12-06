@@ -53,13 +53,16 @@ const hayTemporada = temporada.nombre !== '';
 
   <!-- ── Salpihelado y producto de temporada ── -->
   <section class="contenedor especiales">
-    <div class="especial especial--rojo">
-      <div class="especial__texto">
-        <p class="etiqueta">Solo fines de semana</p>
-        <h2 class="titulo-seccion">Salpihelado</h2>
-        <p class="especial__parrafo">Nuestro antojo de fin de semana, nacido en 2025. Solo sábados y domingos · $ 12.500</p>
+    <div class="especial especial--rojo especial--con-foto">
+      <div class="especial__cuerpo">
+        <div class="especial__texto">
+          <p class="etiqueta">Solo disponible sábados y domingos</p>
+          <h2 class="titulo-seccion">Salpihelado</h2>
+          <p class="especial__parrafo">Nuestro antojo de fin de semana, nacido en 2025 · <span class="sin-cortes">$ 12.500</span></p>
+        </div>
+        <a href={negocio.whatsapp.enlace} class="boton boton--blanco">Encárgalo</a>
       </div>
-      <a href={negocio.whatsapp.enlace} class="boton boton--blanco">Encárgalo</a>
+      <img class="especial__foto" src="/img/productos/salpihelado-vertical.webp" alt="Salpihelado" loading="lazy" />
     </div>
 
     {hayTemporada ? (
@@ -160,7 +163,8 @@ const hayTemporada = temporada.nombre !== '';
     gap: 14px;
   }
 
-  /* Carrusel de fotos: cada foto dura 4 segundos */
+  /* Carrusel de fotos: 3 fotos, cada una dura 4 segundos (12 s en total).
+     Si agregas o quitas fotos, ajusta la duración y los porcentajes. */
   .carrusel {
     flex: 1 1 420px;
     min-width: 0;
@@ -181,11 +185,10 @@ const hayTemporada = temporada.nombre !== '';
     text-align: center;
     padding: 24px;
     opacity: 0;
-    animation: aparecer 16s infinite both;
+    animation: aparecer 12s infinite both;
   }
   .carrusel__foto:nth-child(2) { animation-delay: 4s; }
   .carrusel__foto:nth-child(3) { animation-delay: 8s; }
-  .carrusel__foto:nth-child(4) { animation-delay: 12s; }
   .carrusel__foto img {
     position: absolute;
     inset: 0;
@@ -212,9 +215,9 @@ const hayTemporada = temporada.nombre !== '';
   }
   @keyframes aparecer {
     0% { opacity: 0; }
-    3% { opacity: 1; }
-    25% { opacity: 1; }
-    28% { opacity: 0; }
+    4% { opacity: 1; }
+    33% { opacity: 1; }
+    37% { opacity: 0; }
     100% { opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -261,6 +264,48 @@ const hayTemporada = temporada.nombre !== '';
   .especial--rojo {
     background: var(--rojo);
     color: var(--blanco);
+  }
+  /* Recuadro con foto: texto a la izquierda, foto alta a la derecha */
+  .especial--con-foto {
+    display: grid;
+    grid-template-columns: 1fr minmax(180px, 42%);
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+  }
+  .especial__cuerpo {
+    padding: 48px 32px 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  .especial__foto {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    object-fit: cover;
+    display: block;
+    object-position: 55% 50%; /* centra el vaso */
+  }
+  .sin-cortes {
+    white-space: nowrap;
+  }
+  /* En celular, la foto va arriba y a lo ancho */
+  @media (max-width: 520px) {
+    .especial--con-foto {
+      grid-template-columns: 1fr;
+    }
+    .especial__foto {
+      order: -1;
+      height: 240px;
+      min-height: 0;
+      object-position: 55% 12%;
+    }
+    .especial__cuerpo {
+      padding: 32px 28px 40px;
+    }
   }
   .especial--rosa {
     background: var(--rosa);
