@@ -1,0 +1,57 @@
+---
+// Tarjeta de un producto en la cinta de "Nuestros productos".
+// Si el producto tiene "imagen", muestra la foto; si no, el recuadro de espera.
+const { producto } = Astro.props;
+---
+
+<article class="tarjeta">
+  {producto.imagen ? (
+    <img class="tarjeta__foto" src={producto.imagen} alt={producto.nombre} loading="lazy" />
+  ) : (
+    <div class="tarjeta__foto foto-pendiente">[FOTO REAL]</div>
+  )}
+  <div class="tarjeta__encabezado">
+    <h3>{producto.nombre}</h3>
+    <span class="tarjeta__precio">{producto.precio}</span>
+  </div>
+  <p>{producto.descripcion}</p>
+</article>
+
+<style>
+  .tarjeta {
+    flex: 0 0 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tarjeta__foto {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--crema);
+    border-radius: 20px;
+    object-fit: cover;
+  }
+  .tarjeta__encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .tarjeta__precio {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--rojo-oscuro);
+    white-space: nowrap;
+  }
+  p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--texto-suave);
+  }
+</style>

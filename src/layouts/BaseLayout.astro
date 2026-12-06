@@ -1,0 +1,54 @@
+---
+// ─────────────────────────────────────────────────────────────
+// PLANTILLA BASE: la "estructura" que comparten todas las páginas.
+// Incluye lo invisible pero importante: adaptación a celular,
+// ícono de la pestaña, descripción para Google y la vista previa
+// que aparece al compartir el enlace por WhatsApp o redes.
+// ─────────────────────────────────────────────────────────────
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+const {
+  titulo,
+  descripcion = "Heladería familiar en El Doncello, Caquetá. Ensaladas de frutas, malteadas, obleas, granizados y más. Pide por WhatsApp.",
+  activa,
+} = Astro.props;
+
+const tituloCompleto = titulo ? `${titulo} · Mencha's Craving` : "Mencha's Craving · Heladería en El Doncello";
+const imagenCompartir = new URL('/img/compartir.jpg', Astro.site);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="theme-color" content="#e10621" />
+
+    <!-- Vista previa al compartir el enlace -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={imagenCompartir} />
+    <meta property="og:locale" content="es_CO" />
+
+    <!-- Tipografía Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <Header activa={activa} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

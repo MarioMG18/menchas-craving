@@ -1,0 +1,31 @@
+---
+// Pie de página (se usa en todas las páginas)
+import { negocio } from '../data/negocio.js';
+
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie">
+  <div class="pie__contenido">
+    <span>© {anio} {negocio.nombre}</span>
+    <span>Heladería en {negocio.ciudad}</span>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    background: var(--cafe);
+    color: #c9b8b8;
+    padding: 24px;
+    border-top: 1px solid #4a3434;
+  }
+  .pie__contenido {
+    max-width: var(--ancho-max);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+  }
+</style>

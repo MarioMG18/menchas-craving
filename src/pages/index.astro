@@ -1,0 +1,384 @@
+---
+// ─────────────────────────────────────────────────────────────
+// PÁGINA DE INICIO  →  menchascraving.com/
+// ─────────────────────────────────────────────────────────────
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductoTarjeta from '../components/ProductoTarjeta.astro';
+import { negocio } from '../data/negocio.js';
+import { portada, destacados, temporada } from '../data/productos.js';
+
+const hayTemporada = temporada.nombre !== '';
+---
+
+<BaseLayout activa="inicio">
+  <!-- ── Portada ── -->
+  <section id="inicio" class="contenedor portada">
+    <div class="portada__texto">
+      <p class="etiqueta portada__lugar">Heladería · El Doncello, Caquetá</p>
+      <h1 class="portada__titulo">{negocio.lema}</h1>
+      <p class="portada__parrafo">Ensaladas de frutas • Paletas • Malteadas • Granizados y más, todo hecho para compartir.</p>
+      <p class="portada__parrafo portada__parrafo--destacado">• Desde 2020 endulzando las tardes de El Doncello •</p>
+      <div class="portada__botones">
+        <a href="#productos" class="boton boton--rojo">Ver productos</a>
+        <a href={negocio.mapas[0].enlace} class="boton boton--borde">Cómo llegar</a>
+      </div>
+    </div>
+
+    <!-- Fotos que van rotando -->
+    <div class="carrusel">
+      {portada.map((foto) => (
+        <div class="carrusel__foto">
+          {foto.imagen ? (
+            <img src={foto.imagen} alt={foto.nombre} />
+          ) : (
+            <span class="carrusel__pendiente">[FOTO REAL: {foto.nombre}]</span>
+          )}
+          <span class="carrusel__nombre">{foto.nombre}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ── Nuestros productos (cinta en movimiento) ── -->
+  <section id="productos" class="productos">
+    <div class="contenedor productos__encabezado">
+      <h2 class="titulo-seccion">Nuestros productos</h2>
+      <p>
+        Estos son algunos de nuestros productos, los favoritos de los clientes ·{' '}
+        <a href="/menu">Ver el menú completo</a>
+      </p>
+    </div>
+    <div class="cinta">
+      <div class="cinta__pista">
+        <!-- La lista va dos veces para que la cinta dé la vuelta sin cortes -->
+        <div class="cinta__grupo">
+          {destacados.map((producto) => <ProductoTarjeta producto={producto} />)}
+        </div>
+        <div class="cinta__grupo" aria-hidden="true">
+          {destacados.map((producto) => <ProductoTarjeta producto={producto} />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Salpihelado y producto de temporada ── -->
+  <section class="contenedor especiales">
+    <div class="especial especial--rojo">
+      <div class="especial__texto">
+        <p class="etiqueta">Solo fines de semana</p>
+        <h2 class="titulo-seccion">Salpihelado</h2>
+        <p class="especial__parrafo">Nuestro antojo de fin de semana, nacido en 2025. Solo sábados y domingos · $ 12.500</p>
+      </div>
+      <a href={negocio.whatsapp.enlace} class="boton boton--blanco">Encárgalo</a>
+    </div>
+
+    {hayTemporada ? (
+      <div class="especial especial--rosa">
+        <div class="especial__texto">
+          <p class="etiqueta especial__etiqueta-rosa">De temporada</p>
+          <h2 class="titulo-seccion">{temporada.nombre}</h2>
+          <p class="especial__parrafo especial__parrafo--suave">{temporada.descripcion} · {temporada.precio}</p>
+        </div>
+        <a href={negocio.whatsapp.enlace} class="boton boton--rojo">Encárgalo</a>
+      </div>
+    ) : (
+      <div class="especial especial--rosa especial--pronto">
+        <div class="especial__signo" aria-hidden="true">?</div>
+        <div class="especial__texto especial__texto--flexible">
+          <p class="etiqueta especial__etiqueta-rosa">De temporada</p>
+          <h2 class="titulo-seccion">Muy pronto…</h2>
+          <p class="especial__parrafo especial__parrafo--suave">
+            Estamos preparando un nuevo antojo de temporada. Añádenos a WhatsApp para que seas de los primeros en probarlo.
+          </p>
+        </div>
+      </div>
+    )}
+  </section>
+
+  <!-- ── Visítanos ── -->
+  <section id="visitanos" class="visitanos">
+    <div class="contenedor visitanos__contenido">
+      <h2 class="titulo-seccion">Visítanos</h2>
+      <div class="visitanos__datos">
+        <div>
+          <h3 class="etiqueta visitanos__subtitulo">Dirección</h3>
+          <p>{negocio.direccion}<br />{negocio.ciudad}</p>
+        </div>
+        <div>
+          <h3 class="etiqueta visitanos__subtitulo">Horario</h3>
+          <p>
+            {negocio.horario.dias}<br />{negocio.horario.horas}<br />
+            <span class="visitanos__cerrado">{negocio.horario.cerrado}</span>
+          </p>
+        </div>
+        <div>
+          <h3 class="etiqueta visitanos__subtitulo">Pedidos</h3>
+          <p>
+            WhatsApp: {negocio.whatsapp.numeroVisible}<br />
+            Instagram: <a href={negocio.instagram.enlace}>{negocio.instagram.usuario}</a>
+          </p>
+        </div>
+      </div>
+      <div>
+        <a href={negocio.whatsapp.enlace} class="boton boton--verde">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ── Portada ── */
+  .portada {
+    padding-top: 72px;
+    padding-bottom: 80px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: center;
+  }
+  .portada__texto {
+    flex: 1 1 460px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .portada__lugar {
+    color: var(--verde-texto);
+  }
+  .portada__titulo {
+    margin: 0;
+    font-size: clamp(42px, 8vw, 64px);
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+  }
+  .portada__parrafo {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--texto-suave);
+    max-width: 520px;
+  }
+  .portada__parrafo--destacado {
+    font-weight: 700;
+    font-style: italic;
+  }
+  .portada__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  /* Carrusel de fotos: cada foto dura 4 segundos */
+  .carrusel {
+    flex: 1 1 420px;
+    min-width: 0;
+    height: 460px;
+    background: var(--rosa);
+    border-radius: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .carrusel__foto {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    padding: 24px;
+    opacity: 0;
+    animation: aparecer 16s infinite both;
+  }
+  .carrusel__foto:nth-child(2) { animation-delay: 4s; }
+  .carrusel__foto:nth-child(3) { animation-delay: 8s; }
+  .carrusel__foto:nth-child(4) { animation-delay: 12s; }
+  .carrusel__foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .carrusel__pendiente {
+    font-size: 16px;
+    font-weight: 500;
+    color: #7a3a40;
+  }
+  .carrusel__nombre {
+    position: relative;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cafe);
+  }
+  .carrusel__foto img + .carrusel__nombre {
+    margin-top: auto;
+    background: var(--crema);
+    padding: 6px 16px;
+    border-radius: 999px;
+  }
+  @keyframes aparecer {
+    0% { opacity: 0; }
+    3% { opacity: 1; }
+    25% { opacity: 1; }
+    28% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carrusel__foto { animation: none; }
+    .carrusel__foto:first-child { opacity: 1; }
+  }
+
+  /* ── Nuestros productos ── */
+  .productos {
+    background: var(--blanco);
+    padding: 88px 0;
+  }
+  .productos__encabezado {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .productos__encabezado p {
+    margin: 0;
+    font-size: 18px;
+    color: var(--texto-suave);
+  }
+  .productos__encabezado a {
+    font-weight: 600;
+  }
+
+  /* Cinta continua: se detiene si pasas el cursor por encima */
+  .cinta {
+    margin-top: 40px;
+    overflow: hidden;
+  }
+  .cinta__pista {
+    display: flex;
+    width: max-content;
+    animation: desplazar 50s linear infinite;
+  }
+  .cinta__pista:hover,
+  .cinta__pista:focus-within {
+    animation-play-state: paused;
+  }
+  .cinta__grupo {
+    display: flex;
+    gap: 24px;
+    padding-right: 24px;
+  }
+  @keyframes desplazar {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cinta__pista { animation: none; }
+    .cinta { overflow-x: auto; }
+  }
+
+  /* ── Salpihelado y temporada ── */
+  .especiales {
+    padding-top: 88px;
+    padding-bottom: 88px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 24px;
+  }
+  .especial {
+    border-radius: 32px;
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .especial--rojo {
+    background: var(--rojo);
+    color: var(--blanco);
+  }
+  .especial--rosa {
+    background: var(--rosa);
+    color: var(--cafe);
+  }
+  .especial--pronto {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 28px;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .especial__texto {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .especial__texto--flexible {
+    flex: 1 1 240px;
+  }
+  .especial__etiqueta-rosa {
+    color: var(--rojo-hover);
+  }
+  .especial__parrafo {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .especial__parrafo--suave {
+    color: var(--texto-suave);
+  }
+  .especial__signo {
+    flex: 0 0 auto;
+    width: 112px;
+    height: 112px;
+    border-radius: 999px;
+    background: var(--crema);
+    color: var(--rojo);
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── Visítanos ── */
+  .visitanos {
+    background: var(--cafe);
+    color: var(--crema);
+    padding: 88px 0;
+  }
+  .visitanos__contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .visitanos__datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px;
+  }
+  .visitanos__datos > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .visitanos__datos p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .visitanos__subtitulo {
+    color: var(--rosa);
+  }
+  .visitanos__datos a {
+    color: var(--rosa);
+  }
+  .visitanos__cerrado {
+    font-size: 15px;
+    color: #c9b8b8;
+  }
+</style>

@@ -1,0 +1,131 @@
+/* ─────────────────────────────────────────────────────────────
+   ESTILOS GENERALES DEL SITIO
+   Los colores de la marca están aquí arriba como "variables".
+   Si cambias uno, cambia en todo el sitio.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --rojo: #e10621;
+  --rojo-oscuro: #b8051b;
+  --rojo-hover: #8f0415;
+  --verde: #3ec010;
+  --verde-texto: #2a7d0b;
+  --crema: #fdf7ef;
+  --rosa: #f9c5c8;
+  --cafe: #2a1616;
+  --texto-suave: #5a4646;
+  --blanco: #ffffff;
+
+  --ancho-max: 1160px;
+  --fuente: 'Outfit', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--crema);
+  color: var(--cafe);
+  font-family: var(--fuente);
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: var(--rojo-oscuro);
+}
+a:hover {
+  color: var(--rojo-hover);
+}
+
+/* Contenedor centrado que usan todas las secciones */
+.contenedor {
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* ── Textos ─────────────────────────────────────────────── */
+
+.titulo-pagina {
+  margin: 0;
+  font-size: clamp(42px, 8vw, 64px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.titulo-seccion {
+  margin: 0;
+  font-size: clamp(34px, 6vw, 44px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.etiqueta {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ── Botones ────────────────────────────────────────────── */
+
+.boton {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 17px;
+  padding: 15px 28px;
+  border-radius: 999px;
+}
+
+.boton--rojo {
+  background: var(--rojo);
+  color: var(--blanco);
+}
+.boton--rojo:hover {
+  color: var(--blanco);
+}
+
+.boton--blanco {
+  background: var(--blanco);
+  color: var(--rojo-oscuro);
+  font-weight: 700;
+}
+
+.boton--borde {
+  background: transparent;
+  color: var(--cafe);
+  border: 1.5px solid var(--cafe);
+  padding: 14px 27px;
+}
+
+.boton--verde {
+  background: var(--verde);
+  color: #102b05;
+  font-weight: 700;
+}
+.boton--verde:hover {
+  color: #102b05;
+}
+
+/* ── Recuadro de espera para fotos que aún no llegan ───── */
+
+.foto-pendiente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  font-size: 14px;
+  color: #8a7272;
+}

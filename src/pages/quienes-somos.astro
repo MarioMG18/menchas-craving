@@ -1,0 +1,98 @@
+---
+// ─────────────────────────────────────────────────────────────
+// PÁGINA "QUIÉNES SOMOS"  →  menchascraving.com/quienes-somos
+//
+// FOTO: guarda la foto en public/img/ y escribe su nombre abajo,
+// por ejemplo: const foto = '/img/familia.jpg';
+// ─────────────────────────────────────────────────────────────
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { negocio } from '../data/negocio.js';
+
+const foto = '';
+---
+
+<BaseLayout
+  titulo="Quiénes somos"
+  activa="nosotros"
+  descripcion="La historia de Mencha's Craving, heladería familiar nacida en 2020 en El Doncello, Caquetá."
+>
+  <section class="contenedor encabezado">
+    <h1 class="titulo-pagina">Quiénes somos</h1>
+  </section>
+
+  <section id="nosotros" class="contenedor historia">
+    {foto ? (
+      <img class="historia__foto" src={foto} alt="La familia de Mencha's Craving" />
+    ) : (
+      <div class="historia__foto historia__foto--pendiente">
+        <span>[FOTO REAL: la familia o el local]</span>
+      </div>
+    )}
+    <div class="historia__texto">
+      <h2 class="titulo-seccion">Somos más que una heladería…</h2>
+      <div class="historia__parrafos">
+        <p>
+          En marzo de 2020 nació Mencha’s Craving, en El Doncello, Caquetá, con una idea sencilla: compartir felicidad a
+          través de los sabores. Comenzamos preparando ensaladas de frutas con mucho cariño y el sueño de crear momentos
+          especiales.
+        </p>
+        <p>
+          Hoy seguimos creciendo, ampliando nuestros sabores y productos, pero conservando la esencia familiar que nos vio
+          nacer: hacer de cada antojo una experiencia para disfrutar y recordar.
+        </p>
+        <p><strong>{negocio.nombre}: {negocio.lema}</strong></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .encabezado {
+    padding-top: 64px;
+    padding-bottom: 24px;
+  }
+  .historia {
+    padding-top: 24px;
+    padding-bottom: 88px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: center;
+  }
+  .historia__foto {
+    flex: 1 1 400px;
+    min-width: 0;
+    height: 380px;
+    border-radius: 32px;
+    object-fit: cover;
+  }
+  .historia__foto--pendiente {
+    background: var(--rosa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #7a3a40;
+  }
+  .historia__texto {
+    flex: 1 1 440px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .historia__parrafos {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--texto-suave);
+  }
+  .historia__parrafos p {
+    margin: 0 0 18px;
+  }
+  .historia__parrafos p:last-child {
+    margin: 0;
+  }
+</style>

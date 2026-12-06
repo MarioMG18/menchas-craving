@@ -1,0 +1,196 @@
+---
+// ─────────────────────────────────────────────────────────────
+// PÁGINA DEL MENÚ  →  menchascraving.com/menu
+// Los productos y precios NO se editan aquí: están en src/data/menu.js
+// ─────────────────────────────────────────────────────────────
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { negocio } from '../data/negocio.js';
+import { sabores, secciones } from '../data/menu.js';
+---
+
+<BaseLayout
+  titulo="Menú"
+  activa="menu"
+  descripcion="Menú completo y precios de Mencha's Craving: ensaladas de frutas, helados, malteadas, obleas, granizados, jugos y más."
+>
+  <section class="contenedor introduccion">
+    <h1 class="titulo-pagina">Menú</h1>
+    <p class="introduccion__texto">
+      En Mencha's Craving preparamos cada producto al momento, para ofrecerte siempre la mejor calidad y frescura en cada
+      bocado. Por eso, el tiempo de preparación puede variar según la cantidad de pedidos en lista, que se entregan en orden
+      de llegada. ¡Bienvenidos!
+    </p>
+    <div class="introduccion__datos">
+      <span><strong>Dirección:</strong> {negocio.direccion}, El Doncello</span>
+      <span><strong>Horario:</strong> sábado a jueves, {negocio.horario.horas}</span>
+      <span><strong>WhatsApp:</strong> {negocio.whatsapp.numeroVisible}</span>
+    </div>
+    <p class="introduccion__nota">Viernes y días festivos no hay servicio al público.</p>
+  </section>
+
+  <!-- ── Sabores ── -->
+  <section class="contenedor bloque-sabores">
+    <div class="caja">
+      <div class="sabores__encabezado">
+        <h2 class="caja__titulo">Nuestros sabores</h2>
+        <span class="introduccion__nota">*Sujetos a disponibilidad</span>
+      </div>
+      <ul class="sabores">
+        {sabores.map((sabor) => <li>{sabor}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── Secciones del menú ── -->
+  <section class="contenedor bloque-secciones">
+    <div class="secciones">
+      {secciones.map((seccion) => (
+        <div class="caja">
+          <div class="seccion__encabezado">
+            <h2 class="caja__titulo caja__titulo--rojo">{seccion.titulo}</h2>
+            {seccion.nota && <p class="introduccion__nota seccion__nota">{seccion.nota}</p>}
+          </div>
+          <ul class="productos">
+            {seccion.productos.map((producto) => (
+              <li>
+                <div class="producto__linea">
+                  <span class="producto__nombre">{producto.nombre}</span>
+                  <span class="producto__precio">{producto.precio}</span>
+                </div>
+                {producto.descripcion && <span class="producto__descripcion">{producto.descripcion}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .introduccion {
+    padding-top: 64px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .introduccion__texto {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--texto-suave);
+    max-width: 760px;
+  }
+  .introduccion__datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    font-size: 15px;
+    padding-top: 8px;
+  }
+  .introduccion__nota {
+    margin: 0;
+    font-size: 14px;
+    color: #8a5a5a;
+  }
+
+  .bloque-sabores {
+    padding-bottom: 40px;
+  }
+  .bloque-secciones {
+    padding-bottom: 88px;
+  }
+
+  .caja {
+    background: var(--blanco);
+    border-radius: 24px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .caja__titulo {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+  }
+  .caja__titulo--rojo {
+    color: var(--rojo);
+  }
+
+  .sabores__encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sabores {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .sabores li {
+    background: var(--crema);
+    border: 1px solid #f0d6d8;
+    font-size: 15px;
+    padding: 8px 14px;
+    border-radius: 999px;
+  }
+
+  .secciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+  .secciones .caja {
+    gap: 18px;
+  }
+  .seccion__encabezado {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .seccion__nota {
+    line-height: 1.45;
+  }
+
+  .productos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .productos li {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .producto__linea {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .producto__nombre {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .producto__precio {
+    font-size: 17px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .producto__descripcion {
+    font-size: 14px;
+    line-height: 1.4;
+    color: #6a5656;
+  }
+</style>
