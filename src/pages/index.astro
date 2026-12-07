@@ -88,35 +88,6 @@ const hayTemporada = temporada.nombre !== '';
     )}
   </section>
 
-  <!-- ── Visítanos ── -->
-  <section id="visitanos" class="visitanos">
-    <div class="contenedor visitanos__contenido">
-      <h2 class="titulo-seccion">Visítanos</h2>
-      <div class="visitanos__datos">
-        <div>
-          <h3 class="etiqueta visitanos__subtitulo">Dirección</h3>
-          <p>{negocio.direccion}<br />{negocio.ciudad}</p>
-        </div>
-        <div>
-          <h3 class="etiqueta visitanos__subtitulo">Horario</h3>
-          <p>
-            {negocio.horario.dias}<br />{negocio.horario.horas}<br />
-            <span class="visitanos__cerrado">{negocio.horario.cerrado}</span>
-          </p>
-        </div>
-        <div>
-          <h3 class="etiqueta visitanos__subtitulo">Pedidos</h3>
-          <p>
-            WhatsApp: {negocio.whatsapp.numeroVisible}<br />
-            Instagram: <a href={negocio.instagram.enlace}>{negocio.instagram.usuario}</a>
-          </p>
-        </div>
-      </div>
-      <div>
-        <a href={negocio.whatsapp.enlace} class="boton boton--verde">Escribir por WhatsApp</a>
-      </div>
-    </div>
-  </section>
 </BaseLayout>
 
 <style>
@@ -352,40 +323,4 @@ const hayTemporada = temporada.nombre !== '';
     justify-content: center;
   }
 
-  /* ── Visítanos ── */
-  .visitanos {
-    background: var(--cafe);
-    color: var(--crema);
-    padding: 88px 0;
-  }
-  .visitanos__contenido {
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-  }
-  .visitanos__datos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 32px;
-  }
-  .visitanos__datos > div {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .visitanos__datos p {
-    margin: 0;
-    font-size: 18px;
-    line-height: 1.5;
-  }
-  .visitanos__subtitulo {
-    color: var(--rosa);
-  }
-  .visitanos__datos a {
-    color: var(--rosa);
-  }
-  .visitanos__cerrado {
-    font-size: 15px;
-    color: #c9b8b8;
-  }
 </style>

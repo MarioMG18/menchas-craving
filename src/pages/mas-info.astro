@@ -1,0 +1,194 @@
+---
+// ─────────────────────────────────────────────────────────────
+// PÁGINA "MÁS INFO"  →  menchascraving.com/mas-info
+// Ubicación, horario, medios de pago y contacto.
+// Los datos NO se editan aquí: están en src/data/negocio.js
+// ─────────────────────────────────────────────────────────────
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { negocio } from '../data/negocio.js';
+---
+
+<BaseLayout
+  titulo="Más info"
+  activa="masinfo"
+  descripcion="Dirección, horario y medios de pago de Mencha's Craving en El Doncello, Caquetá. Cómo llegar con Google Maps, Mapas de Apple o Waze."
+>
+  <section class="contenedor encabezado">
+    <h1 class="titulo-pagina">Más info</h1>
+    <p class="encabezado__texto">Todo lo que necesitas para visitarnos o hacer tu pedido.</p>
+  </section>
+
+  <section class="contenedor bloques">
+    <!-- Ubicación -->
+    <div class="caja caja--ancha">
+      <h2 class="etiqueta caja__titulo">Ubicación</h2>
+      <p class="caja__dato">{negocio.direccion}<br />{negocio.ciudad}</p>
+      <p class="caja__ayuda">¿Cómo prefieres llegar? Elige tu app:</p>
+      <div class="mapas">
+        {negocio.mapas.map((mapa) => (
+          <a href={mapa.enlace} target="_blank" rel="noopener" class="mapa">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path>
+              <circle cx="12" cy="9.5" r="2.5"></circle>
+            </svg>
+            {mapa.nombre}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Horario -->
+    <div class="caja">
+      <h2 class="etiqueta caja__titulo">Horario</h2>
+      <p class="caja__dato">{negocio.horario.dias}<br />{negocio.horario.horas}</p>
+      <p class="caja__ayuda">{negocio.horario.cerrado}</p>
+    </div>
+
+    <!-- Medios de pago -->
+    <div class="caja">
+      <h2 class="etiqueta caja__titulo">Medios de pago</h2>
+      <ul class="pagos">
+        {negocio.mediosPago.map((medio) => <li>{medio}</li>)}
+      </ul>
+      <p class="caja__ayuda">Los datos para transferencias y los enlaces de pago te los enviamos por WhatsApp.</p>
+    </div>
+
+    <!-- Pedidos y contacto -->
+    <div class="caja caja--ancha caja--oscura">
+      <div class="contacto">
+        <div class="contacto__texto">
+          <h2 class="etiqueta caja__titulo caja__titulo--rosa">Pedidos</h2>
+          <p class="caja__dato">WhatsApp: {negocio.whatsapp.numeroVisible}</p>
+        </div>
+        <a href={negocio.whatsapp.enlace} class="boton boton--verde">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .encabezado {
+    padding-top: 64px;
+    padding-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .encabezado__texto {
+    margin: 0;
+    font-size: 18px;
+    color: var(--texto-suave);
+  }
+
+  .bloques {
+    padding-bottom: 88px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  @media (max-width: 700px) {
+    .bloques {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .caja {
+    background: var(--blanco);
+    border-radius: 24px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .caja--ancha {
+    grid-column: 1 / -1;
+  }
+  .caja--oscura {
+    background: var(--cafe);
+    color: var(--crema);
+  }
+  .caja__titulo {
+    color: var(--rojo-oscuro);
+  }
+  .caja__titulo--rosa {
+    color: var(--rosa);
+  }
+  .caja__dato {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+  .caja__ayuda {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #8a5a5a;
+  }
+
+  /* Botones de apps de mapas */
+  .mapas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .mapa {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--cafe);
+    font-weight: 600;
+    font-size: 16px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    border: 1.5px solid #e6d4d4;
+    background: var(--crema);
+  }
+  .mapa:hover {
+    background: var(--rojo);
+    border-color: var(--rojo);
+    color: var(--blanco);
+  }
+  .mapa svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Medios de pago */
+  .pagos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pagos li {
+    background: var(--crema);
+    border: 1px solid #f0d6d8;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+  }
+
+  /* Pedidos */
+  .contacto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .contacto__texto {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+</style>

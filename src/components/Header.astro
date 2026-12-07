@@ -44,15 +44,14 @@ const paginas = [
       </nav>
 
       <div class="banner__acciones">
-        <!-- Botón "Visítanos": abre la lista de apps de mapas -->
-        <details class="mapas">
-          <summary class="mapas__boton">Visítanos</summary>
-          <div class="mapas__lista">
-            {negocio.mapas.map((mapa) => (
-              <a href={mapa.enlace} target="_blank" rel="noopener">{mapa.nombre}</a>
-            ))}
-          </div>
-        </details>
+        <!-- Botón "Más info": horario, ubicación y medios de pago -->
+        <a
+          href="/mas-info"
+          class:list={['banner__masinfo', { 'banner__masinfo--activo': activa === 'masinfo' }]}
+          aria-current={activa === 'masinfo' ? 'page' : undefined}
+        >
+          Más info
+        </a>
         <a href={negocio.whatsapp.enlace} class="banner__whatsapp">Pedir por WhatsApp</a>
       </div>
     </div>
@@ -136,13 +135,9 @@ const paginas = [
     max-height: 84px;
   }
 
-  /* Menú desplegable de mapas */
-  .mapas {
-    position: relative;
-  }
-  .mapas__boton {
-    list-style: none;
-    cursor: pointer;
+  /* Botón "Más info" (con borde, para que el de WhatsApp siga predominando) */
+  .banner__masinfo {
+    text-decoration: none;
     color: var(--cafe);
     font-weight: 600;
     font-size: 15px;
@@ -150,36 +145,9 @@ const paginas = [
     border-radius: 999px;
     border: 1.5px solid var(--cafe);
   }
-  .mapas__boton::-webkit-details-marker {
-    display: none;
-  }
-  .mapas__boton:hover {
+  .banner__masinfo:hover,
+  .banner__masinfo--activo {
     background: var(--cafe);
     color: var(--crema);
-  }
-  .mapas__lista {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    z-index: 10;
-    background: var(--blanco);
-    border-radius: 16px;
-    box-shadow: 0 12px 32px rgba(42, 22, 22, 0.18);
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    min-width: 200px;
-  }
-  .mapas__lista a {
-    text-decoration: none;
-    color: var(--cafe);
-    font-weight: 500;
-    font-size: 15px;
-    padding: 12px 14px;
-    border-radius: 10px;
-  }
-  .mapas__lista a:hover {
-    background: var(--crema);
-    color: var(--rojo-oscuro);
   }
 </style>

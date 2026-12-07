@@ -33,7 +33,10 @@ export const negocio = {
     cerrado: 'Viernes y festivos cerrado',
   },
 
-  // Enlaces del botón "Visítanos"
+  // Medios de pago (solo los nombres; los datos para transferir se envían por WhatsApp)
+  mediosPago: ['Efectivo', 'Transferencia', 'Datáfono', 'Enlaces de pago'],
+
+  // Apps de mapas para llegar (página "Más info")
   mapas: [
     { nombre: 'Google Maps', enlace: 'https://maps.app.goo.gl/9QcCzNxS6p7w22gs7' },
     {

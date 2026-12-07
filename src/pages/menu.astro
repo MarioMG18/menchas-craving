@@ -24,6 +24,7 @@ import { sabores, secciones } from '../data/menu.js';
       <span><strong>Dirección:</strong> {negocio.direccion}, El Doncello</span>
       <span><strong>Horario:</strong> sábado a jueves, {negocio.horario.horas}</span>
       <span><strong>WhatsApp:</strong> {negocio.whatsapp.numeroVisible}</span>
+      <span><strong>Pagos:</strong> {negocio.mediosPago.join(' · ')}</span>
     </div>
     <p class="introduccion__nota">Viernes y días festivos no hay servicio al público.</p>
   </section>
