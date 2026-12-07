@@ -18,7 +18,11 @@ export const negocio = {
 
   instagram: {
     usuario: '@Menchas.Craving_',
-    enlace: 'https://instagram.com/Menchas.Craving_',
+    enlace: 'https://www.instagram.com/menchas.craving_/',
+  },
+
+  facebook: {
+    enlace: 'https://www.facebook.com/menchas.craving',
   },
 
   direccion: 'Transversal 6B #14-31',

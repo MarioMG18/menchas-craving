@@ -1,5 +1,6 @@
 ---
 // Pie de página (se usa en todas las páginas)
+// Los enlaces de redes sociales están en src/data/negocio.js
 import { negocio } from '../data/negocio.js';
 
 const anio = new Date().getFullYear();
@@ -8,6 +9,23 @@ const anio = new Date().getFullYear();
 <footer class="pie">
   <div class="pie__contenido">
     <span>© {anio} {negocio.nombre}</span>
+
+    <div class="pie__redes">
+      <span class="pie__redes-texto">Síguenos</span>
+      <a href={negocio.instagram.enlace} target="_blank" rel="noopener" aria-label="Instagram de Mencha's Craving" class="pie__red">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="17.5" cy="6.5" r="1" class="pie__punto"></circle>
+        </svg>
+      </a>
+      <a href={negocio.facebook.enlace} target="_blank" rel="noopener" aria-label="Facebook de Mencha's Craving" class="pie__red">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"></path>
+        </svg>
+      </a>
+    </div>
+
     <span>Heladería en {negocio.ciudad}</span>
   </div>
 </footer>
@@ -25,7 +43,45 @@ const anio = new Date().getFullYear();
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 12px;
+    align-items: center;
+    gap: 16px;
     font-size: 14px;
+  }
+  .pie__redes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pie__redes-texto {
+    margin-right: 4px;
+  }
+  .pie__red {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1.5px solid #6a5050;
+    color: var(--crema);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .pie__red:hover {
+    background: var(--rojo);
+    border-color: var(--rojo);
+    color: var(--blanco);
+  }
+  .pie__red svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .pie__punto {
+    fill: currentColor;
+    stroke: none;
   }
 </style>
